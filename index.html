@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초간단 UUID 생성기</title>
+    <style>
+        body { text-align: center; padding-top: 50px; font-family: monospace; background-color: #f0f2f5; }
+        .container { background: white; padding: 40px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        input { width: 350px; padding: 10px; font-size: 18px; text-align: center; border: 2px solid #ddd; border-radius: 5px; outline: none; }
+        button { padding: 10px 20px; font-size: 18px; margin-left: 10px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px; }
+        button:hover { background-color: #0056b3; }
+        p { color: #666; margin-top: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 랜덤 UUID 생성기</h1>
+        <div style="margin-top: 30px;">
+            <input type="text" id="uuidResult" readonly placeholder="버튼을 눌러주세요">
+            <button onclick="generateUUID()">생성</button>
+            <button onclick="copyUUID()" style="background-color: #28a745;">복사</button>
+        </div>
+        <p>새로고침 없이 무제한 생성 가능합니다.</p>
+    </div>
+
+    <script>
+        function generateUUID() {
+            // 브라우저 내장 암호화 라이브러리 사용 (최신 표준)
+            const uuid = crypto.randomUUID();
+            document.getElementById("uuidResult").value = uuid;
+        }
+
+        function copyUUID() {
+            const copyText = document.getElementById("uuidResult");
+            if(copyText.value === "") return alert("먼저 생성 버튼을 눌러주세요!");
+            
+            copyText.select();
+            document.execCommand("copy"); // 클립보드 복사
+            alert("복사되었습니다: " + copyText.value);
+        }
+        
+        // 페이지 로드 시 자동 생성
+        generateUUID();
+    </script>
+</body>
+</html>
